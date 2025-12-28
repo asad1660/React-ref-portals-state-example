@@ -3,18 +3,40 @@ import NewProject from "./components/NewProject.jsx";
 import NoProjectSelected from "./components/NoProjectSelected.jsx";
 import { useState } from "react";
 function App() {
-  const [startNewProject, setStartNewProject] = useState({
+  const [projectState, setProjectState] = useState({
     selectedProjectId: undefined,
     projects: [],
   });
   let content;
-  if (startNewProject.selectedProjectId === null) {
-    content = <NewProject onStartAddProject={handleStartProject} />;
+  if (projectState.selectedProjectId === null) {
+    content = <NewProject onSave={handleSave} onCancel={handleCancel} />;
   } else {
     content = <NoProjectSelected onStartAddProject={handleStartProject} />;
   }
+  function handleCancel() {
+    setProjectState((prevState) => {
+      return {
+        ...prevState,
+        selectedProjectId: undefined,
+      };
+    });
+  }
+  function handleSave(projectData) {
+    console.log("save", projectData);
+    const newProject = {
+      ...projectData,
+      id: Math.random(),
+    };
+    setProjectState((prevState) => {
+      return {
+        ...prevState,
+        selectedProjectId: undefined,
+        projects: [...prevState.projects, newProject],
+      };
+    });
+  }
   function handleStartProject() {
-    setStartNewProject((prevState) => {
+    setProjectState((prevState) => {
       return {
         ...prevState,
         selectedProjectId: null,
@@ -24,7 +46,10 @@ function App() {
   return (
     <>
       <main className="h-screen my-8 flex gap-8">
-        <ProjectSideBar />
+        <ProjectSideBar
+          onStartAddProject={handleStartProject}
+          projects={projectState.projects}
+        />
         {content}
       </main>
     </>
