@@ -3,7 +3,11 @@ import Button from "./Button.jsx";
 export default function NoProjectSelected({ onStartAddProject }) {
   return (
     <div className="mt-24 text-center w-2/3">
-      <img src={noProjectImage} alt="An empty task list" />
+      <img
+        className="mx-auto w-64 opacity-80 mb-6"
+        src={noProjectImage}
+        alt="An empty task list"
+      />
       <h2 className="text-xl font-bold text-stone-500 my-4">
         No project Selected
       </h2>

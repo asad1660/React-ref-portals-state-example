@@ -11,8 +11,8 @@ export default function NewProject({ onSave, onCancel }) {
     const description = descriptionRef.current.value;
     const dueDate = dueDateRef.current.value;
     if (
-      title.trim() == "" &&
-      description.trim() == "" &&
+      title.trim() == "" ||
+      description.trim() == "" ||
       dueDate.trim() == ""
     ) {
       modalRef.current.show();
